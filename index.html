@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blank Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            width: 100vw;
+            height: 100vh;
+            background-color: white;
+            overflow: hidden;
+            cursor: default;
+        }
+        
+        #clickArea {
+            width: 100%;
+            height: 100%;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+    <div id="clickArea"></div>
+    
+    <script>
+        let clickCount = 0;
+        let clickTimer = null;
+        
+        document.getElementById('clickArea').addEventListener('click', function() {
+            clickCount++;
+            
+            // Clear existing timer
+            if (clickTimer) {
+                clearTimeout(clickTimer);
+            }
+            
+            // Check if 3 clicks reached
+            if (clickCount === 3) {
+                openBonkWindow();
+                clickCount = 0;
+            } else {
+                // Reset counter after 1 second of no clicks
+                clickTimer = setTimeout(function() {
+                    clickCount = 0;
+                }, 1000);
+            }
+        });
+        
+        function openBonkWindow() {
+            // Open about:blank in new tab
+            const newWindow = window.open('about:blank', '_blank');
+            
+            // Wait for the window to load then modify it
+            if (newWindow) {
+                setTimeout(function() {
+                    newWindow.document.title = 'Bonk';
+                    newWindow.document.body.style.margin = '0';
+                    newWindow.document.body.style.padding = '0';
+                    newWindow.document.body.style.overflow = 'hidden';
+                    
+                    // Create iframe with bonk.io
+                    const iframe = newWindow.document.createElement('iframe');
+                    iframe.src = 'https://dash.learnenglishinmerton.org/';
+                    iframe.style.position = 'fixed';
+                    iframe.style.top = '0';
+                    iframe.style.left = '0';
+                    iframe.style.width = '100%';
+                    iframe.style.height = '100%';
+                    iframe.style.border = 'none';
+                    iframe.style.margin = '0';
+                    iframe.style.padding = '0';
+                    
+                    newWindow.document.body.appendChild(iframe);
+                }, 100);
+            }
+        }
+    </script>
+</body>
+</html>
